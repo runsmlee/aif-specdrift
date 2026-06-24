@@ -58,35 +58,24 @@ export default function App() {
                 </svg>
               </div>
             </div>
-            <div>
-              <h1 className="text-lg font-bold tracking-tight text-gray-100">
-                SpecDrift
-              </h1>
-              <p className="text-xs text-gray-500 mt-0 leading-tight hidden sm:block">
-                Catch the gap between what you specified and what you built
-              </p>
-            </div>
-          </div>
-
-          {/* Badge: privacy */}
-          <div className="flex items-center gap-2 text-xs text-gray-500 bg-surface-light/60 border border-surface-border rounded-full px-3 py-1.5">
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-              <path
-                d="M3 5V3.5a3 3 0 016 0V5M2 5h8v5a1 1 0 01-1 1H3a1 1 0 01-1-1V5z"
-                stroke="currentColor"
-                strokeWidth="1"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-            <span className="hidden sm:inline">100% local</span>
-            <span className="sm:hidden">Local</span>
+            <h1 className="text-lg font-bold tracking-tight text-gray-100">
+              SpecDrift
+            </h1>
           </div>
         </div>
       </header>
 
-      {/* Main workspace */}
+      {/* Main workspace — the hero IS the tool */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+        {/* Crystalline value promise + trust line */}
+        <div className="text-center mb-6 sm:mb-8">
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-gray-100 max-w-2xl mx-auto leading-snug">
+            Paste your spec and implementation. Get a drift score in under 15 seconds.
+          </h2>
+          <p className="mt-2 text-sm text-gray-500">
+            ★ Free · Instant · Private
+          </p>
+        </div>
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-6">
           <DriftAnalyzer onAnalysisComplete={handleAnalysisComplete} />
           <HistoryPanel
@@ -99,12 +88,9 @@ export default function App() {
 
       {/* Footer */}
       <footer className="border-t border-surface-border/60 px-4 sm:px-6 py-4">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-          <p className="text-xs text-gray-600">
-            SpecDrift runs entirely in your browser — no data leaves your device.
-          </p>
-          <p className="text-xs text-gray-700 font-mono hidden sm:block">
-            TF-IDF · cosine similarity
+        <div className="max-w-7xl mx-auto flex items-center justify-center gap-4">
+          <p className="text-xs text-gray-700 font-mono">
+            TF-IDF · cosine similarity · 100% local
           </p>
         </div>
       </footer>

@@ -105,7 +105,7 @@ export function DriftAnalyzer({ onAnalysisComplete }: DriftAnalyzerProps) {
             <textarea
               id="spec-input"
               aria-label="Specification"
-              placeholder="Paste your requirements, user stories, or acceptance criteria..."
+              placeholder="Paste your requirements spec here..."
               value={specText}
               onChange={(e) => setSpecText(e.target.value)}
             />
@@ -152,7 +152,7 @@ export function DriftAnalyzer({ onAnalysisComplete }: DriftAnalyzerProps) {
             <textarea
               id="impl-input"
               aria-label="Implementation"
-              placeholder="Paste your PR description, code comments, commit summary, or release notes..."
+              placeholder="Paste your implementation notes, PR description, or code comments here..."
               value={implText}
               onChange={(e) => setImplText(e.target.value)}
             />
