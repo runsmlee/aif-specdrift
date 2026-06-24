@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface text-gray-200 font-sans;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11', 'tnum';
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Focus-visible: consistent, accessible ring */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-primary-400/60 ring-offset-2 ring-offset-surface rounded;
+  }
+
+  /* Custom scrollbar — subtle, matches dark theme */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #3A3531;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #4A443F;
+  }
+
+  /* Selection color */
+  ::selection {
+    background: rgba(199, 69, 46, 0.3);
+    color: #F5DDD5;
+  }
+}
+
+@layer components {
+  /* Input pane — the dual textareas */
+  .input-pane {
+    @apply bg-surface-light border border-surface-border rounded-xl p-4
+           transition-all duration-200 ease-out-soft
+           focus-within:border-primary-400/60 focus-within:shadow-card;
+  }
+  .input-pane textarea {
+    @apply w-full h-full bg-transparent text-gray-200
+           placeholder-gray-500 resize-none outline-none
+           text-sm leading-relaxed;
+  }
+
+  /* Card surface */
+  .card {
+    @apply rounded-xl border border-surface-border bg-surface-light;
+  }
+
+  /* Skeleton shimmer effect */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      rgba(42, 39, 36, 0.4) 25%,
+      rgba(58, 53, 49, 0.6) 50%,
+      rgba(42, 39, 36, 0.4) 75%
+    );
+    background-size: 200% 100%;
+    @apply animate-shimmer rounded;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Subtle gradient text */
+  .text-gradient-primary {
+    background: linear-gradient(135deg, #E0977E 0%, #C7452E 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
