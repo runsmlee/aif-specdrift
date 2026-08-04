@@ -4,6 +4,12 @@ import { GapReport } from './GapReport';
 import { computeDriftScore, findGaps, type GapItem } from '../lib/driftDetection';
 import type { AnalysisRecord } from '../hooks/useLocalStorage';
 
+/** Pre-filled example spec — demonstrates the tool instantly on first load */
+const EXAMPLE_SPEC = `User login should support email/password authentication, enforce rate limiting after 5 failed attempts, require 2FA verification for new devices, and return structured error codes for each failure type.`;
+
+/** Pre-filled example implementation — missing 2FA and rate limiting */
+const EXAMPLE_IMPL = `Login page validates email and password against the user database, issues a JWT session token on success, and returns standardized error responses for invalid credentials or missing fields.`;
+
 interface DriftAnalyzerProps {
   onAnalysisComplete?: (record: AnalysisRecord) => void;
 }
@@ -12,10 +18,13 @@ interface DriftAnalyzerProps {
  * The core dual-pane drift analysis workspace.
  * Left pane: specification text. Right pane: implementation text.
  * Center: live Drift Score gauge.
+ *
+ * Panes are pre-filled with a realistic example so first-time visitors
+ * can click "Analyze Drift" immediately and see value.
  */
 export function DriftAnalyzer({ onAnalysisComplete }: DriftAnalyzerProps) {
-  const [specText, setSpecText] = useState('');
-  const [implText, setImplText] = useState('');
+  const [specText, setSpecText] = useState(EXAMPLE_SPEC);
+  const [implText, setImplText] = useState(EXAMPLE_IMPL);
   const [driftScore, setDriftScore] = useState<number | null>(null);
   const [gaps, setGaps] = useState<GapItem[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -130,7 +139,7 @@ export function DriftAnalyzer({ onAnalysisComplete }: DriftAnalyzerProps) {
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" className="transition-transform group-hover:scale-110">
               <path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            Analyze
+            Analyze Drift
           </button>
         </div>
 

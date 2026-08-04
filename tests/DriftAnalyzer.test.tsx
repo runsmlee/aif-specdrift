@@ -17,6 +17,19 @@ describe('DriftAnalyzer', () => {
     expect(screen.getByLabelText(/implementation/i)).toBeInTheDocument();
   });
 
+  it('pre-fills spec and implementation with example content on load', () => {
+    render(<DriftAnalyzer />);
+    const specInput = screen.getByLabelText(/specification/i) as HTMLTextAreaElement;
+    const implInput = screen.getByLabelText(/implementation/i) as HTMLTextAreaElement;
+    expect(specInput.value.length).toBeGreaterThan(0);
+    expect(specInput.value).toContain('login');
+    expect(implInput.value.length).toBeGreaterThan(0);
+    expect(implInput.value.toLowerCase()).toContain('login');
+    // Example spec mentions 2FA, example impl should NOT (creates meaningful drift)
+    expect(specInput.value.toLowerCase()).toContain('2fa');
+    expect(implInput.value.toLowerCase()).not.toContain('2fa');
+  });
+
   it('shows Drift Score gauge in center, initially showing placeholder', () => {
     render(<DriftAnalyzer />);
     const placeholder = screen.getByTestId('drift-score-value');
@@ -51,7 +64,10 @@ describe('DriftAnalyzer', () => {
 
   it('clicking "Analyze" with empty spec pane shows validation message', () => {
     render(<DriftAnalyzer />);
+    const specInput = screen.getByLabelText(/specification/i);
     const implInput = screen.getByLabelText(/implementation/i);
+    // Clear the pre-filled example spec
+    fireEvent.change(specInput, { target: { value: '' } });
     fireEvent.change(implInput, { target: { value: 'some implementation text' } });
     fireEvent.click(screen.getByRole('button', { name: /analyze/i }));
     expect(screen.getByText(/specification.*required|enter.*spec/i)).toBeInTheDocument();
@@ -60,6 +76,9 @@ describe('DriftAnalyzer', () => {
   it('clicking "Analyze" with empty implementation pane shows validation message', () => {
     render(<DriftAnalyzer />);
     const specInput = screen.getByLabelText(/specification/i);
+    const implInput = screen.getByLabelText(/implementation/i);
+    // Clear the pre-filled example implementation
+    fireEvent.change(implInput, { target: { value: '' } });
     fireEvent.change(specInput, { target: { value: 'some spec text' } });
     fireEvent.click(screen.getByRole('button', { name: /analyze/i }));
     expect(screen.getByText(/implementation.*required|enter.*implementation/i)).toBeInTheDocument();

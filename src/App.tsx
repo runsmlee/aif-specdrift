@@ -70,10 +70,10 @@ export default function App() {
         {/* Crystalline value promise + trust line */}
         <div className="text-center mb-6 sm:mb-8">
           <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-gray-100 max-w-2xl mx-auto leading-snug">
-            Paste your spec and implementation. Get a drift score in under 15 seconds.
+            Hit Analyze Drift to see how it works — then swap in your own spec.
           </h2>
           <p className="mt-2 text-sm text-gray-500">
-            ★ Free · Instant · Private
+            ★ Free · Instant · Private · 100% local
           </p>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-6">
